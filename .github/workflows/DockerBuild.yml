@@ -1,0 +1,23 @@
+name: Docker image build
+
+on: push
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - uses: actions/checkout@v2
+
+      - name: Login to DockerHub
+        run: |
+          echo ${{ secrets.DOCKERTOKEN }} | docker login -u "rajrishu1401" --password-stdin
+
+      - name: Build Docker Image
+        run: |
+          docker build -t rajrishu1401/fastapi-app:v0.1 .
+
+      - name: Push Docker Image
+        run: |
+          docker push rajrishu1401/fastapi-app:v0.1
